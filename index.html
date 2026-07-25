@@ -347,7 +347,7 @@
 <footer>簿記3級 学習スケジュール &middot; 頑張ってください 💪</footer>
 
 <script>
-const DATA_KEY = 'boki3_data_v2';
+const DATA_KEY = 'boki3_data_v3';
 const MEMO_KEY = 'boki3_free_memo_v1';
 
 function fmtDate(d){
@@ -364,55 +364,63 @@ const nextMonday = addDays(today, dow === 1 ? 0 : (dow === 0 ? 1 : 8 - dow));
 
 const DEFAULT_WEEKS = [
   {
-    title: "第1週：仕訳マスター（第1問対策）",
-    goal: "現金・商品売買・債権債務・手形・固定資産・経過勘定の仕訳を一通り解けるようにする",
+    title: "第1週(7/27-8/2)：テクニック編1周目 ＋ 模擬試験1〜3回",
+    goal: "テクニック編1・2・3を1周し、模擬試験を3回分、本番同様60分・第1〜3問通しで解く",
     days: [
-      {label:"Mon", title:"現金・当座預金・小口現金の仕訳", detail:"現金過不足、当座借越、小口現金(定額資金前渡制)を含む仕訳問題を演習", time:"30-60分", weekend:false, done:false},
-      {label:"Tue", title:"商品売買(3分法)の仕訳", detail:"仕入・売上・戻し、諸掛りの処理を演習", time:"30-60分", weekend:false, done:false},
-      {label:"Wed", title:"売掛金・買掛金、貸倒引当金の仕訳", detail:"貸倒れの処理、差額補充法での引当金設定を演習", time:"30-60分", weekend:false, done:false},
-      {label:"Thu", title:"手形の仕訳", detail:"受取手形・支払手形の振出・裏書・割引・不渡りを演習", time:"30-60分", weekend:false, done:false},
-      {label:"Fri", title:"固定資産の仕訳", detail:"購入・売却・減価償却(定額法・直接法/間接法)を演習", time:"30-60分", weekend:false, done:false},
-      {label:"Sat", title:"経過勘定・訂正仕訳のまとめ演習", detail:"前払費用/前受収益/未払費用/未収収益、訂正仕訳を含む総合50問", time:"2-3時間", weekend:true, done:false},
-      {label:"Sun", title:"第1問想定問題を時間を計って演習", detail:"15問×2セットを本番同様に解き、間違えた仕訳をノートにまとめる", time:"2-3時間", weekend:true, done:false},
+      {label:"7/27(月)", title:"テクニック編1の復習", detail:"テクニック編1を通しで復習し、要点をまとめる", time:"30-60分", weekend:false, done:false},
+      {label:"7/28(火)", title:"テクニック編2の復習", detail:"テクニック編2を通しで復習し、要点をまとめる", time:"30-60分", weekend:false, done:false},
+      {label:"7/29(水)", title:"テクニック編3の復習", detail:"テクニック編3を通しで復習し、要点をまとめる", time:"30-60分", weekend:false, done:false},
+      {label:"7/30(木)", title:"模擬試験 第1回(60分・第1〜3問通し)", detail:"本番同様60分で第1問(仕訳)・第2問(帳簿等)・第3問(精算表等)をすべて解く", time:"60分", weekend:false, done:false},
+      {label:"7/31(金)", title:"模擬試験 第1回の採点・復習", detail:"間違えた論点を中心に解き直し、弱点ノートに記録", time:"30-60分", weekend:false, done:false},
+      {label:"8/1(土)", title:"模擬試験 第2回(60分・第1〜3問通し)＋採点・復習", detail:"本番形式で解き、その場で採点・復習まで行う", time:"2-3時間", weekend:true, done:false},
+      {label:"8/2(日)", title:"模擬試験 第3回(60分・第1〜3問通し)＋採点・週の振り返り", detail:"本番形式で解き、採点・復習、週全体の弱点を整理", time:"2-3時間", weekend:true, done:false},
     ]
   },
   {
-    title: "第2週：帳簿・伝票（第2問対策）",
-    goal: "補助簿の記入ルールと伝票会計を理解し、空欄補充・語群選択形式に対応できるようにする",
+    title: "第2週(8/3-8/9)：テクニック編2周目 ＋ 模擬試験4〜6回",
+    goal: "テクニック編1・2・3を2周目に入り、模擬試験4〜6回分を通しで解く",
     days: [
-      {label:"Mon", title:"現金出納帳・当座預金出納帳", detail:"日付・摘要・入出金・残高の記入ルールを演習", time:"30-60分", weekend:false, done:false},
-      {label:"Tue", title:"商品有高帳(先入先出法・移動平均法)", detail:"払出単価・残高欄の計算を重点的に演習", time:"30-60分", weekend:false, done:false},
-      {label:"Wed", title:"売掛金元帳・買掛金元帳", detail:"人名勘定への転記、総勘定元帳との関係を確認", time:"30-60分", weekend:false, done:false},
-      {label:"Thu", title:"固定資産台帳", detail:"取得原価・期首帳簿価額・減価償却費の記入を演習", time:"30-60分", weekend:false, done:false},
-      {label:"Fri", title:"伝票会計(入金・出金・振替伝票)", detail:"一部現金取引の分解、伝票の起票ルールを演習", time:"30-60分", weekend:false, done:false},
-      {label:"Sat", title:"仕訳日計表・補助簿選択問題", detail:"伝票→仕訳日計表→総勘定元帳の流れと、どの補助簿に記入するかの選択問題", time:"2-3時間", weekend:true, done:false},
-      {label:"Sun", title:"第2問想定問題を時間を計って演習", detail:"想定問題2セットを解き、ミスパターンを整理", time:"2-3時間", weekend:true, done:false},
+      {label:"8/3(月)", title:"テクニック編1の復習(2周目)", detail:"1周目で曖昧だった箇所を中心に復習", time:"30-60分", weekend:false, done:false},
+      {label:"8/4(火)", title:"テクニック編2の復習(2周目)", detail:"1周目で曖昧だった箇所を中心に復習", time:"30-60分", weekend:false, done:false},
+      {label:"8/5(水)", title:"テクニック編3の復習(2周目)", detail:"1周目で曖昧だった箇所を中心に復習", time:"30-60分", weekend:false, done:false},
+      {label:"8/6(木)", title:"模擬試験 第4回(60分・第1〜3問通し)", detail:"本番同様60分で第1問・第2問・第3問をすべて解く", time:"60分", weekend:false, done:false},
+      {label:"8/7(金)", title:"模擬試験 第4回の採点・復習", detail:"間違えた論点を中心に解き直し、弱点ノートに記録", time:"30-60分", weekend:false, done:false},
+      {label:"8/8(土)", title:"模擬試験 第5回(60分・第1〜3問通し)＋採点・復習", detail:"本番形式で解き、その場で採点・復習まで行う", time:"2-3時間", weekend:true, done:false},
+      {label:"8/9(日)", title:"模擬試験 第6回(60分・第1〜3問通し)＋採点・週の振り返り", detail:"本番形式で解き、採点・復習、週全体の弱点を整理", time:"2-3時間", weekend:true, done:false},
     ]
   },
   {
-    title: "第3週：試算表・精算表・財務諸表（第3問対策）",
-    goal: "決算整理仕訳を正確に行い、精算表・損益計算書・貸借対照表を時間内に作成できるようにする",
+    title: "第3週(8/10-8/16)：テクニック編3周目 ＋ 模擬試験7〜9回",
+    goal: "テクニック編1・2・3を3周目、模擬試験7〜9回分を通しで解く。ミスパターンの再発防止を意識する",
     days: [
-      {label:"Mon", title:"決算整理仕訳の総復習", detail:"棚卸資産の評価、減価償却、貸倒引当金の設定、経過勘定の整理をまとめて復習", time:"30-60分", weekend:false, done:false},
-      {label:"Tue", title:"合計試算表・残高試算表の作成演習", detail:"仕訳帳から試算表を作成する一連の流れを演習", time:"30-60分", weekend:false, done:false},
-      {label:"Wed", title:"精算表の作成演習①", detail:"決算整理事項を精算表に反映する練習(基本パターン)", time:"30-60分", weekend:false, done:false},
-      {label:"Thu", title:"精算表の作成演習②", detail:"複数の決算整理事項を含む応用パターンを演習", time:"30-60分", weekend:false, done:false},
-      {label:"Fri", title:"損益計算書の作成演習", detail:"収益・費用の勘定から損益計算書を作成する演習", time:"30-60分", weekend:false, done:false},
-      {label:"Sat", title:"貸借対照表の作成演習+通し演習", detail:"精算表から貸借対照表・損益計算書までを一気通貫で作成", time:"2-3時間", weekend:true, done:false},
-      {label:"Sun", title:"第3問想定問題を時間を計って演習", detail:"想定問題2セットを解き、時間配分を確認", time:"2-3時間", weekend:true, done:false},
+      {label:"8/10(月)", title:"テクニック編1の復習(3周目)", detail:"間違いノートと照らし合わせながら復習", time:"30-60分", weekend:false, done:false},
+      {label:"8/11(火)", title:"テクニック編2の復習(3周目)", detail:"間違いノートと照らし合わせながら復習", time:"30-60分", weekend:false, done:false},
+      {label:"8/12(水)", title:"テクニック編3の復習(3周目)", detail:"間違いノートと照らし合わせながら復習", time:"30-60分", weekend:false, done:false},
+      {label:"8/13(木)", title:"模擬試験 第7回(60分・第1〜3問通し)", detail:"本番同様60分で第1問・第2問・第3問をすべて解く", time:"60分", weekend:false, done:false},
+      {label:"8/14(金)", title:"模擬試験 第7回の採点・復習", detail:"間違えた論点を中心に解き直し、弱点ノートに記録", time:"30-60分", weekend:false, done:false},
+      {label:"8/15(土)", title:"模擬試験 第8回(60分・第1〜3問通し)＋採点・復習", detail:"本番形式で解き、その場で採点・復習まで行う", time:"2-3時間", weekend:true, done:false},
+      {label:"8/16(日)", title:"模擬試験 第9回(60分・第1〜3問通し)＋採点・週の振り返り", detail:"本番形式で解き、採点・復習、週全体の弱点を整理", time:"2-3時間", weekend:true, done:false},
     ]
   },
   {
-    title: "第4週：総合演習・模擬試験・最終調整",
-    goal: "本番形式(60分)の演習を繰り返し、弱点を潰して本番に備える",
+    title: "第4週(8/17-8/23)：テクニック編4周目 ＋ 模擬試験10〜12回",
+    goal: "テクニック編1・2・3を4周目(最終)、模擬試験10〜12回分を通しで解いて総仕上げする",
     days: [
-      {label:"Mon", title:"過去問/予想問題 第1回", detail:"60分を計って本番形式で解く", time:"60分", weekend:false, done:false},
-      {label:"Tue", title:"第1回の採点・復習", detail:"間違えた論点を中心に再演習し、弱点ノートに追記", time:"30-60分", weekend:false, done:false},
-      {label:"Wed", title:"過去問/予想問題 第2回", detail:"60分を計って本番形式で解く", time:"60分", weekend:false, done:false},
-      {label:"Thu", title:"第2回の採点・復習", detail:"間違えた論点を中心に再演習し、弱点ノートに追記", time:"30-60分", weekend:false, done:false},
-      {label:"Fri", title:"過去問/予想問題 第3回", detail:"60分を計って本番形式で解く", time:"60分", weekend:false, done:false},
-      {label:"Sat", title:"採点・復習+弱点総まとめノート作成", detail:"3回分の間違いを分析し、頻出ミスパターンを1枚にまとめる", time:"2-3時間", weekend:true, done:false},
-      {label:"Sun", title:"最終模試+全体振り返り", detail:"本番同様に模試を解き、CBT予約・当日の持ち物を最終確認", time:"2-3時間", weekend:true, done:false},
+      {label:"8/17(月)", title:"テクニック編1の復習(4周目・最終)", detail:"総まとめとして最終チェック", time:"30-60分", weekend:false, done:false},
+      {label:"8/18(火)", title:"テクニック編2の復習(4周目・最終)", detail:"総まとめとして最終チェック", time:"30-60分", weekend:false, done:false},
+      {label:"8/19(水)", title:"テクニック編3の復習(4周目・最終)", detail:"総まとめとして最終チェック", time:"30-60分", weekend:false, done:false},
+      {label:"8/20(木)", title:"模擬試験 第10回(60分・第1〜3問通し)", detail:"本番同様60分で第1問・第2問・第3問をすべて解く", time:"60分", weekend:false, done:false},
+      {label:"8/21(金)", title:"模擬試験 第10回の採点・復習", detail:"間違えた論点を中心に解き直し、弱点ノートに記録", time:"30-60分", weekend:false, done:false},
+      {label:"8/22(土)", title:"模擬試験 第11回(60分・第1〜3問通し)＋採点・復習", detail:"本番形式で解き、その場で採点・復習まで行う", time:"2-3時間", weekend:true, done:false},
+      {label:"8/23(日)", title:"模擬試験 第12回(60分・第1〜3問通し)＋採点・総復習", detail:"最後の模擬試験。12回分の間違いノートを見返し弱点を総整理", time:"2-3時間", weekend:true, done:false},
+    ]
+  },
+  {
+    title: "直前期(8/24-8/25)：最終確認",
+    goal: "新しい問題には手を出さず、これまでの間違いノートの見直しと当日準備に専念する",
+    days: [
+      {label:"8/24(月)", title:"12回分の間違いノート総復習", detail:"模擬試験12回分で繰り返し間違えた論点だけを最終チェック", time:"1-2時間", weekend:false, done:false},
+      {label:"8/25(火)", title:"当日準備・軽い復習", detail:"CBT予約内容・持ち物・会場を確認し、軽い復習のみで早めに休む", time:"30分", weekend:false, done:false},
     ]
   }
 ];
