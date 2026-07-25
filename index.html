@@ -1,0 +1,814 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>簿記3級 学習スケジュール</title>
+<style>
+  :root{
+    --navy:#1e3a5f;
+    --navy-dark:#12233a;
+    --accent:#2e8b8b;
+    --accent-light:#e8f4f4;
+    --gold:#d4a537;
+    --bg:#f7f8fa;
+    --card:#ffffff;
+    --text:#2b2f36;
+    --muted:#6b7280;
+    --border:#e3e6ea;
+    --done:#5aa876;
+    --danger:#c0392b;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    font-family:"Hiragino Kaku Gothic ProN","Yu Gothic",-apple-system,BlinkMacSystemFont,sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    line-height:1.7;
+  }
+  header{
+    background:linear-gradient(135deg,var(--navy) 0%,var(--navy-dark) 100%);
+    color:#fff;
+    padding:32px 24px 28px;
+    text-align:center;
+  }
+  header h1{margin:0 0 6px;font-size:1.6rem;letter-spacing:.02em;}
+  header p{margin:0;color:#cfd9e4;font-size:.9rem;}
+  .exam-badge{
+    display:inline-block;
+    margin-top:14px;
+    background:rgba(255,255,255,.12);
+    border:1px solid rgba(255,255,255,.25);
+    padding:6px 16px;
+    border-radius:20px;
+    font-size:.85rem;
+  }
+  nav{
+    display:flex;
+    justify-content:center;
+    gap:6px;
+    background:#fff;
+    border-bottom:1px solid var(--border);
+    position:sticky;
+    top:0;
+    z-index:10;
+    padding:8px;
+    flex-wrap:wrap;
+  }
+  nav button{
+    border:none;
+    background:transparent;
+    padding:10px 18px;
+    font-size:.92rem;
+    border-radius:8px;
+    cursor:pointer;
+    color:var(--muted);
+    font-weight:600;
+    transition:.15s;
+  }
+  nav button:hover{background:var(--accent-light);}
+  nav button.active{background:var(--accent);color:#fff;}
+  main{max-width:900px;margin:0 auto;padding:24px 16px 60px;}
+  section{display:none;}
+  section.active{display:block;}
+
+  .progress-card{
+    background:var(--card);
+    border-radius:14px;
+    padding:22px 24px;
+    box-shadow:0 1px 3px rgba(0,0,0,.06);
+    margin-bottom:22px;
+    border:1px solid var(--border);
+  }
+  .progress-card h2{margin:0 0 4px;font-size:1.05rem;}
+  .progress-sub{color:var(--muted);font-size:.85rem;margin-bottom:14px;}
+  .bar-track{background:#edf0f3;border-radius:20px;height:14px;overflow:hidden;}
+  .bar-fill{
+    height:100%;
+    background:linear-gradient(90deg,var(--accent),#3fa6a6);
+    border-radius:20px;
+    transition:width .4s ease;
+    width:0%;
+  }
+  .progress-stats{
+    display:flex;justify-content:space-between;margin-top:10px;
+    font-size:.85rem;color:var(--muted);
+  }
+  .progress-stats b{color:var(--navy);font-size:1.1rem;}
+
+  .toolbar{
+    display:flex;
+    justify-content:flex-end;
+    gap:8px;
+    margin-bottom:14px;
+    flex-wrap:wrap;
+  }
+  .btn{
+    border:1px solid var(--border);
+    background:#fff;
+    color:var(--text);
+    padding:8px 14px;
+    border-radius:8px;
+    font-size:.82rem;
+    cursor:pointer;
+    font-weight:600;
+  }
+  .btn:hover{background:#f2f4f6;}
+  .btn-primary{background:var(--accent);color:#fff;border-color:var(--accent);}
+  .btn-primary:hover{background:#257575;}
+  .btn-danger{color:var(--danger);border-color:#f0c9c4;}
+  .btn-danger:hover{background:#fdf1ef;}
+  .btn-ghost{border:none;background:none;color:var(--muted);}
+  .btn-small{padding:4px 10px;font-size:.75rem;border-radius:6px;}
+
+  .week-block{
+    background:var(--card);
+    border-radius:14px;
+    margin-bottom:18px;
+    border:1px solid var(--border);
+    overflow:hidden;
+    box-shadow:0 1px 3px rgba(0,0,0,.05);
+  }
+  .week-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:16px 20px;
+    background:var(--accent-light);
+    gap:10px;
+  }
+  .week-header h3{margin:0;font-size:1rem;color:var(--navy);}
+  .week-header .wk-progress{font-size:.8rem;font-weight:700;color:var(--accent);white-space:nowrap;}
+  .week-title-input{
+    font-size:1rem;font-weight:700;color:var(--navy);
+    border:1px solid var(--border);border-radius:6px;padding:6px 8px;
+    width:100%;font-family:inherit;background:#fff;
+  }
+  .week-goal{
+    padding:10px 20px;font-size:.85rem;color:var(--muted);
+    background:#fbfcfd;border-bottom:1px solid var(--border);
+  }
+  .week-goal-input{
+    width:100%;border:1px solid var(--border);border-radius:6px;
+    padding:8px;font-size:.85rem;font-family:inherit;background:#fff;
+  }
+  .day-row{
+    display:flex;align-items:flex-start;gap:12px;
+    padding:12px 20px;border-bottom:1px solid var(--border);
+  }
+  .day-row:last-child{border-bottom:none;}
+  .day-row.weekend{background:#fffdf5;}
+  .day-row input[type=checkbox]{
+    margin-top:4px;width:18px;height:18px;accent-color:var(--accent);
+    cursor:pointer;flex-shrink:0;
+  }
+  .day-label{
+    min-width:78px;font-weight:700;color:var(--navy);
+    font-size:.85rem;flex-shrink:0;padding-top:1px;
+  }
+  .day-content{flex:1;font-size:.9rem;}
+  .day-content .task-title{font-weight:600;}
+  .day-content .task-detail{color:var(--muted);font-size:.82rem;margin-top:2px;}
+  .day-row.done .task-title{text-decoration:line-through;color:var(--done);}
+  .time-tag{
+    display:inline-block;font-size:.72rem;background:#eef2f5;
+    color:var(--muted);padding:2px 8px;border-radius:10px;margin-left:8px;
+  }
+
+  /* edit mode */
+  .day-row.editing{flex-wrap:wrap;background:#fbfcfd;}
+  .day-row.editing input[type=text]{
+    border:1px solid var(--border);border-radius:6px;padding:6px 8px;
+    font-family:inherit;font-size:.85rem;
+  }
+  .edit-grid{display:flex;flex-direction:column;gap:6px;flex:1;min-width:220px;}
+  .edit-grid .row2{display:flex;gap:6px;}
+  .edit-grid .label-in{width:78px;flex-shrink:0;}
+  .edit-grid .time-in{width:90px;flex-shrink:0;}
+  .edit-grid .title-in{flex:1;}
+  .edit-grid textarea{
+    border:1px solid var(--border);border-radius:6px;padding:6px 8px;
+    font-family:inherit;font-size:.82rem;min-height:44px;resize:vertical;
+  }
+  .day-actions{display:flex;flex-direction:column;gap:6px;}
+  .week-footer{padding:12px 20px;display:flex;gap:8px;flex-wrap:wrap;background:#fbfcfd;}
+  .add-week-wrap{text-align:center;margin:18px 0;}
+
+  .memo-card{
+    background:var(--card);border:1px solid var(--border);
+    border-radius:14px;padding:20px;margin-bottom:16px;
+  }
+  .memo-card h3{margin:0 0 10px;color:var(--navy);font-size:1rem;}
+  textarea.free{
+    width:100%;min-height:140px;border:1px solid var(--border);
+    border-radius:8px;padding:12px;font-size:.9rem;font-family:inherit;
+    resize:vertical;background:#fbfcfd;
+  }
+  .save-hint{font-size:.78rem;color:var(--muted);margin-top:6px;}
+
+  .search-box{
+    width:100%;padding:10px 14px;border:1px solid var(--border);
+    border-radius:20px;font-size:.9rem;margin-bottom:16px;
+  }
+  .glossary-item{
+    background:var(--card);border:1px solid var(--border);
+    border-left:4px solid var(--accent);border-radius:8px;
+    padding:12px 16px;margin-bottom:10px;
+  }
+  .glossary-item .top-row{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;}
+  .glossary-item .term{font-weight:700;color:var(--navy);font-size:.95rem;}
+  .glossary-item .cat{
+    display:inline-block;font-size:.7rem;background:var(--accent-light);
+    color:var(--accent);padding:1px 8px;border-radius:10px;margin-left:8px;
+  }
+  .glossary-item .desc{margin-top:4px;font-size:.85rem;color:#444;}
+  .glossary-item .item-actions{display:flex;gap:4px;flex-shrink:0;}
+  .glossary-edit-form input, .glossary-edit-form textarea{
+    width:100%;border:1px solid var(--border);border-radius:6px;
+    padding:7px 9px;font-family:inherit;font-size:.85rem;margin-bottom:6px;
+  }
+  .add-form{
+    background:var(--card);border:1px dashed var(--border);
+    border-radius:10px;padding:14px 16px;margin-bottom:16px;
+  }
+  .add-form .row{display:flex;gap:8px;margin-bottom:8px;flex-wrap:wrap;}
+  .add-form input[type=text]{
+    flex:1;min-width:120px;border:1px solid var(--border);
+    border-radius:6px;padding:8px 10px;font-family:inherit;font-size:.85rem;
+  }
+  .add-form textarea{
+    width:100%;border:1px solid var(--border);border-radius:6px;
+    padding:8px 10px;font-family:inherit;font-size:.85rem;min-height:50px;margin-bottom:8px;
+  }
+
+  .exam-info{
+    background:var(--card);border:1px solid var(--border);
+    border-radius:14px;padding:20px;margin-bottom:16px;font-size:.88rem;
+  }
+  .exam-info h3{margin:0 0 10px;color:var(--navy);font-size:1rem;}
+  .exam-info table{width:100%;border-collapse:collapse;}
+  .exam-info td{padding:6px 4px;border-bottom:1px solid var(--border);}
+  .exam-info td:first-child{color:var(--muted);width:38%;}
+  footer{text-align:center;color:var(--muted);font-size:.78rem;padding:20px;}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>📘 簿記3級 学習プラン</h1>
+  <p>CBT方式・約1ヶ月後の受験に向けた学習スケジュール</p>
+  <div class="exam-badge" id="examCountdown">受験目標日を確認中...</div>
+</header>
+
+<nav>
+  <button class="nav-btn active" data-target="schedule">スケジュール</button>
+  <button class="nav-btn" data-target="progress">進捗</button>
+  <button class="nav-btn" data-target="glossary">用語集</button>
+  <button class="nav-btn" data-target="info">試験情報</button>
+</nav>
+
+<main>
+
+  <!-- ==================== SCHEDULE ==================== -->
+  <section id="schedule" class="active">
+
+    <div class="progress-card">
+      <h2>全体の進み具合</h2>
+      <div class="progress-sub">タスクにチェックを入れると進捗が更新されます。内容は自由に編集できます。</div>
+      <div class="bar-track"><div class="bar-fill" id="overallBarSchedule"></div></div>
+      <div class="progress-stats"><span>完了タスク: <b id="overallCountSchedule">0</b> / <span id="overallTotalSchedule">0</span></span><span id="overallPctSchedule">0%</span></div>
+    </div>
+
+    <div class="toolbar">
+      <button class="btn" id="editToggleBtn">✎ 編集モード：OFF</button>
+      <button class="btn btn-danger" id="resetCheckBtn">チェックのみリセット</button>
+      <button class="btn btn-ghost" id="resetAllBtn">全内容を初期状態に戻す</button>
+    </div>
+
+    <div id="weeksContainer"></div>
+
+    <div class="add-week-wrap" id="addWeekWrap" style="display:none;">
+      <button class="btn btn-primary" id="addWeekBtn">＋ 週を追加</button>
+    </div>
+  </section>
+
+  <!-- ==================== PROGRESS ==================== -->
+  <section id="progress">
+    <div class="progress-card">
+      <h2>全体進捗</h2>
+      <div class="progress-sub">週ごとの達成率です。タスクの内容は「スケジュール」タブの編集モードから追加・変更できます。</div>
+      <div class="bar-track"><div class="bar-fill" id="overallBarProgress"></div></div>
+      <div class="progress-stats"><span>完了タスク: <b id="overallCountProgress">0</b> / <span id="overallTotalProgress">0</span></span><span id="overallPctProgress">0%</span></div>
+    </div>
+    <div id="weekProgressList"></div>
+  </section>
+
+  <!-- ==================== GLOSSARY ==================== -->
+  <section id="glossary">
+    <input type="text" class="search-box" id="glossarySearch" placeholder="用語を検索(例: 減価償却、精算表 など)">
+
+    <div class="add-form">
+      <div class="row">
+        <input type="text" id="newTerm" placeholder="用語(例: 減価償却)">
+        <input type="text" id="newCat" placeholder="カテゴリ(例: 固定資産)">
+      </div>
+      <textarea id="newDesc" placeholder="説明を入力"></textarea>
+      <button class="btn btn-primary" id="addTermBtn">＋ 用語を追加</button>
+    </div>
+
+    <div id="glossaryList"></div>
+  </section>
+
+  <!-- ==================== EXAM INFO ==================== -->
+  <section id="info">
+    <div class="exam-info">
+      <h3>CBT方式(ネット試験)の概要</h3>
+      <table>
+        <tr><td>試験時間</td><td>60分</td></tr>
+        <tr><td>配点・合格ライン</td><td>100点満点中70点以上で合格</td></tr>
+        <tr><td>出題構成</td><td>第1問:仕訳(45点) / 第2問:帳簿・勘定記入等(20点) / 第3問:試算表・精算表・財務諸表(35点) ※年度により配点変更の可能性あり</td></tr>
+        <tr><td>受験料</td><td>3,300円 + ネット試験事務手数料550円(目安。会場により変動)</td></tr>
+        <tr><td>申込方法</td><td>各地の商工会議所・テストセンターのCBT申込ページから予約</td></tr>
+        <tr><td>持ち物</td><td>本人確認書類、電卓(計算機能のみ・音の出ないもの)</td></tr>
+      </table>
+      <p class="save-hint">※最新の詳細(施行休止期間・料金・会場)は日本商工会議所の公式サイトで必ず確認してください。</p>
+    </div>
+
+    <div class="memo-card">
+      <h3>📝 学習メモ(自由記入・自動保存)</h3>
+      <textarea class="free" id="freeMemo" placeholder="間違えやすい仕訳、覚えたい論点、当日の持ち物リストなど自由にメモしてください。"></textarea>
+      <div class="save-hint">入力内容はこのブラウザに自動保存されます。</div>
+    </div>
+  </section>
+
+</main>
+
+<footer>簿記3級 学習スケジュール &middot; 頑張ってください 💪</footer>
+
+<script>
+const DATA_KEY = 'boki3_data_v2';
+const MEMO_KEY = 'boki3_free_memo_v1';
+
+function fmtDate(d){
+  return `${d.getMonth()+1}/${d.getDate()}(${['日','月','火','水','木','金','土'][d.getDay()]})`;
+}
+function addDays(base, n){
+  const d = new Date(base);
+  d.setDate(d.getDate()+n);
+  return d;
+}
+const today = new Date();
+const dow = today.getDay();
+const nextMonday = addDays(today, dow === 1 ? 0 : (dow === 0 ? 1 : 8 - dow));
+
+const DEFAULT_WEEKS = [
+  {
+    title: "第1週：仕訳マスター（第1問対策）",
+    goal: "現金・商品売買・債権債務・手形・固定資産・経過勘定の仕訳を一通り解けるようにする",
+    days: [
+      {label:"Mon", title:"現金・当座預金・小口現金の仕訳", detail:"現金過不足、当座借越、小口現金(定額資金前渡制)を含む仕訳問題を演習", time:"30-60分", weekend:false, done:false},
+      {label:"Tue", title:"商品売買(3分法)の仕訳", detail:"仕入・売上・戻し、諸掛りの処理を演習", time:"30-60分", weekend:false, done:false},
+      {label:"Wed", title:"売掛金・買掛金、貸倒引当金の仕訳", detail:"貸倒れの処理、差額補充法での引当金設定を演習", time:"30-60分", weekend:false, done:false},
+      {label:"Thu", title:"手形の仕訳", detail:"受取手形・支払手形の振出・裏書・割引・不渡りを演習", time:"30-60分", weekend:false, done:false},
+      {label:"Fri", title:"固定資産の仕訳", detail:"購入・売却・減価償却(定額法・直接法/間接法)を演習", time:"30-60分", weekend:false, done:false},
+      {label:"Sat", title:"経過勘定・訂正仕訳のまとめ演習", detail:"前払費用/前受収益/未払費用/未収収益、訂正仕訳を含む総合50問", time:"2-3時間", weekend:true, done:false},
+      {label:"Sun", title:"第1問想定問題を時間を計って演習", detail:"15問×2セットを本番同様に解き、間違えた仕訳をノートにまとめる", time:"2-3時間", weekend:true, done:false},
+    ]
+  },
+  {
+    title: "第2週：帳簿・伝票（第2問対策）",
+    goal: "補助簿の記入ルールと伝票会計を理解し、空欄補充・語群選択形式に対応できるようにする",
+    days: [
+      {label:"Mon", title:"現金出納帳・当座預金出納帳", detail:"日付・摘要・入出金・残高の記入ルールを演習", time:"30-60分", weekend:false, done:false},
+      {label:"Tue", title:"商品有高帳(先入先出法・移動平均法)", detail:"払出単価・残高欄の計算を重点的に演習", time:"30-60分", weekend:false, done:false},
+      {label:"Wed", title:"売掛金元帳・買掛金元帳", detail:"人名勘定への転記、総勘定元帳との関係を確認", time:"30-60分", weekend:false, done:false},
+      {label:"Thu", title:"固定資産台帳", detail:"取得原価・期首帳簿価額・減価償却費の記入を演習", time:"30-60分", weekend:false, done:false},
+      {label:"Fri", title:"伝票会計(入金・出金・振替伝票)", detail:"一部現金取引の分解、伝票の起票ルールを演習", time:"30-60分", weekend:false, done:false},
+      {label:"Sat", title:"仕訳日計表・補助簿選択問題", detail:"伝票→仕訳日計表→総勘定元帳の流れと、どの補助簿に記入するかの選択問題", time:"2-3時間", weekend:true, done:false},
+      {label:"Sun", title:"第2問想定問題を時間を計って演習", detail:"想定問題2セットを解き、ミスパターンを整理", time:"2-3時間", weekend:true, done:false},
+    ]
+  },
+  {
+    title: "第3週：試算表・精算表・財務諸表（第3問対策）",
+    goal: "決算整理仕訳を正確に行い、精算表・損益計算書・貸借対照表を時間内に作成できるようにする",
+    days: [
+      {label:"Mon", title:"決算整理仕訳の総復習", detail:"棚卸資産の評価、減価償却、貸倒引当金の設定、経過勘定の整理をまとめて復習", time:"30-60分", weekend:false, done:false},
+      {label:"Tue", title:"合計試算表・残高試算表の作成演習", detail:"仕訳帳から試算表を作成する一連の流れを演習", time:"30-60分", weekend:false, done:false},
+      {label:"Wed", title:"精算表の作成演習①", detail:"決算整理事項を精算表に反映する練習(基本パターン)", time:"30-60分", weekend:false, done:false},
+      {label:"Thu", title:"精算表の作成演習②", detail:"複数の決算整理事項を含む応用パターンを演習", time:"30-60分", weekend:false, done:false},
+      {label:"Fri", title:"損益計算書の作成演習", detail:"収益・費用の勘定から損益計算書を作成する演習", time:"30-60分", weekend:false, done:false},
+      {label:"Sat", title:"貸借対照表の作成演習+通し演習", detail:"精算表から貸借対照表・損益計算書までを一気通貫で作成", time:"2-3時間", weekend:true, done:false},
+      {label:"Sun", title:"第3問想定問題を時間を計って演習", detail:"想定問題2セットを解き、時間配分を確認", time:"2-3時間", weekend:true, done:false},
+    ]
+  },
+  {
+    title: "第4週：総合演習・模擬試験・最終調整",
+    goal: "本番形式(60分)の演習を繰り返し、弱点を潰して本番に備える",
+    days: [
+      {label:"Mon", title:"過去問/予想問題 第1回", detail:"60分を計って本番形式で解く", time:"60分", weekend:false, done:false},
+      {label:"Tue", title:"第1回の採点・復習", detail:"間違えた論点を中心に再演習し、弱点ノートに追記", time:"30-60分", weekend:false, done:false},
+      {label:"Wed", title:"過去問/予想問題 第2回", detail:"60分を計って本番形式で解く", time:"60分", weekend:false, done:false},
+      {label:"Thu", title:"第2回の採点・復習", detail:"間違えた論点を中心に再演習し、弱点ノートに追記", time:"30-60分", weekend:false, done:false},
+      {label:"Fri", title:"過去問/予想問題 第3回", detail:"60分を計って本番形式で解く", time:"60分", weekend:false, done:false},
+      {label:"Sat", title:"採点・復習+弱点総まとめノート作成", detail:"3回分の間違いを分析し、頻出ミスパターンを1枚にまとめる", time:"2-3時間", weekend:true, done:false},
+      {label:"Sun", title:"最終模試+全体振り返り", detail:"本番同様に模試を解き、CBT予約・当日の持ち物を最終確認", time:"2-3時間", weekend:true, done:false},
+    ]
+  }
+];
+
+const DEFAULT_GLOSSARY = [
+  {term:"資産", cat:"5要素", desc:"企業が保有する財産や権利。現金・売掛金・商品・建物など。"},
+  {term:"負債", cat:"5要素", desc:"企業が将来支払う義務。買掛金・借入金・支払手形など。"},
+  {term:"純資産(資本)", cat:"5要素", desc:"資産から負債を差し引いた企業の正味財産。資本金・繰越利益剰余金など。"},
+  {term:"収益", cat:"5要素", desc:"企業活動によって得られる利益の元となるもの。売上・受取利息など。"},
+  {term:"費用", cat:"5要素", desc:"収益を得るためにかかったコスト。仕入・給料・広告宣伝費など。"},
+  {term:"仕訳", cat:"基本", desc:"取引を借方・貸方に分けて勘定科目と金額を記録すること。"},
+  {term:"借方・貸方", cat:"基本", desc:"仕訳の左側を借方、右側を貸方と呼ぶ。資産・費用の増加は借方、負債・純資産・収益の増加は貸方に記入。"},
+  {term:"勘定科目", cat:"基本", desc:"取引の内容を分類するための名称。現金、売上、仕入など。"},
+  {term:"現金過不足", cat:"仕訳", desc:"帳簿上の現金残高と実際有高が一致しない場合に使う仮の勘定科目。"},
+  {term:"当座借越", cat:"仕訳", desc:"当座預金の残高を超えて小切手を振り出した際に生じるマイナス残高（借入金的な性質）。"},
+  {term:"小口現金(定額資金前渡制)", cat:"仕訳", desc:"少額の経費支払いのため、あらかじめ一定額を用度係に前渡ししておく制度。"},
+  {term:"3分法", cat:"商品売買", desc:"商品売買を「仕入」「売上」「繰越商品」の3勘定で処理する方法。3級の基本。"},
+  {term:"貸倒引当金", cat:"債権", desc:"将来、売掛金等が回収不能になる場合に備えてあらかじめ計上しておく引当金。差額補充法が頻出。"},
+  {term:"手形の裏書・割引", cat:"手形", desc:"裏書：受取手形を譲渡して支払いに充てること。割引：満期前に銀行等に買い取ってもらうこと。"},
+  {term:"減価償却", cat:"固定資産", desc:"固定資産の取得原価を耐用年数にわたって費用配分する手続き。3級では定額法が中心。"},
+  {term:"直接法・間接法", cat:"固定資産", desc:"減価償却費の記帳方法。直接法は資産から直接減額、間接法は「減価償却累計額」を使う。"},
+  {term:"経過勘定", cat:"決算整理", desc:"前払費用・前受収益・未払費用・未収収益の4つ。当期分と次期分を正しく期間按分するための勘定。"},
+  {term:"商品有高帳", cat:"帳簿", desc:"商品の受入・払出・残高を記録する補助簿。先入先出法・移動平均法での払出単価の計算が頻出。"},
+  {term:"先入先出法", cat:"帳簿", desc:"先に仕入れた商品から先に払い出したとみなして払出単価を計算する方法。"},
+  {term:"移動平均法", cat:"帳簿", desc:"仕入れの都度、平均単価を計算し直して払出単価とする方法。"},
+  {term:"伝票会計", cat:"伝票", desc:"入金伝票・出金伝票・振替伝票を使って取引を記録する方法。一部現金取引の分解が頻出。"},
+  {term:"仕訳日計表", cat:"伝票", desc:"1日分の伝票を集計して総勘定元帳へ転記するための一覧表。"},
+  {term:"試算表", cat:"決算", desc:"総勘定元帳の記録が正しいかを検証するために作成する一覧表。合計試算表・残高試算表がある。"},
+  {term:"精算表", cat:"決算", desc:"決算整理前残高試算表から決算整理仕訳を経て損益計算書・貸借対照表を導く一覧表。第3問の頻出テーマ。"},
+  {term:"損益計算書(P/L)", cat:"財務諸表", desc:"一定期間の収益と費用から当期純利益(または純損失)を示す書類。"},
+  {term:"貸借対照表(B/S)", cat:"財務諸表", desc:"決算日時点の資産・負債・純資産の状態を示す書類。"},
+  {term:"繰越利益剰余金", cat:"純資産", desc:"当期純利益が振り替えられ、蓄積されていく純資産の勘定科目。"},
+  {term:"訂正仕訳", cat:"仕訳", desc:"誤った仕訳を正しい仕訳に修正するための仕訳。取り消し＋正しい仕訳、または差額のみの2パターン。"},
+  {term:"消耗品費・租税公課", cat:"費用科目", desc:"消耗品費は文房具等の費用、租税公課は印紙税・固定資産税など税金にかかる費用。"},
+  {term:"月次決算", cat:"決算", desc:"年次決算とは別に、毎月の経営状況を把握するために行う簡易的な決算処理。"},
+];
+
+function defaultData(){
+  return { weeks: JSON.parse(JSON.stringify(DEFAULT_WEEKS)), glossary: JSON.parse(JSON.stringify(DEFAULT_GLOSSARY)) };
+}
+
+function loadData(){
+  try{
+    const raw = localStorage.getItem(DATA_KEY);
+    if(!raw) return defaultData();
+    const parsed = JSON.parse(raw);
+    if(!parsed.weeks || !parsed.glossary) return defaultData();
+    return parsed;
+  }catch(e){ return defaultData(); }
+}
+function saveData(){ localStorage.setItem(DATA_KEY, JSON.stringify(data)); }
+
+let data = loadData();
+let editMode = false;
+let editingGlossaryIndex = null;
+
+// assign a default date label the first time a week is created, based on week index
+function defaultDayLabels(weekIndex){
+  const start = addDays(nextMonday, weekIndex*7);
+  return [0,1,2,3,4,5,6].map(i=>fmtDate(addDays(start,i)));
+}
+
+function countTotals(){
+  let total=0, done=0;
+  const perWeek = data.weeks.map(wk=>{
+    let wTotal = wk.days.length, wDone = wk.days.filter(d=>d.done).length;
+    total += wTotal; done += wDone;
+    return {wTotal, wDone};
+  });
+  return {total, done, perWeek};
+}
+
+function renderSchedule(){
+  const container = document.getElementById('weeksContainer');
+  container.innerHTML = '';
+
+  data.weeks.forEach((wk, wi)=>{
+    const block = document.createElement('div');
+    block.className = 'week-block';
+
+    // header
+    const header = document.createElement('div');
+    header.className = 'week-header';
+    if(editMode){
+      header.innerHTML = `
+        <input type="text" class="week-title-input" data-wi="${wi}" data-field="title" value="${escAttr(wk.title)}">
+        <button class="btn btn-small btn-danger" data-action="del-week" data-wi="${wi}">週を削除</button>`;
+    } else {
+      header.innerHTML = `<div><h3>${escHtml(wk.title)}</h3></div><span class="wk-progress" id="wkprog_${wi}"></span>`;
+    }
+    block.appendChild(header);
+
+    // goal
+    const goal = document.createElement('div');
+    goal.className = 'week-goal';
+    if(editMode){
+      goal.innerHTML = `<textarea class="week-goal-input" data-wi="${wi}" data-field="goal">${escHtml(wk.goal)}</textarea>`;
+    } else {
+      goal.textContent = `🎯 ${wk.goal}`;
+    }
+    block.appendChild(goal);
+
+    // days
+    wk.days.forEach((d, di)=>{
+      const row = document.createElement('div');
+      if(editMode){
+        row.className = 'day-row editing';
+        row.innerHTML = `
+          <div class="edit-grid">
+            <div class="row2">
+              <input type="text" class="label-in" data-wi="${wi}" data-di="${di}" data-field="label" value="${escAttr(d.label)}" placeholder="日付/曜日">
+              <input type="text" class="title-in" data-wi="${wi}" data-di="${di}" data-field="title" value="${escAttr(d.title)}" placeholder="タスク名">
+              <input type="text" class="time-in" data-wi="${wi}" data-di="${di}" data-field="time" value="${escAttr(d.time)}" placeholder="所要時間">
+            </div>
+            <textarea data-wi="${wi}" data-di="${di}" data-field="detail" placeholder="詳細">${escHtml(d.detail)}</textarea>
+          </div>
+          <div class="day-actions">
+            <button class="btn btn-small btn-danger" data-action="del-day" data-wi="${wi}" data-di="${di}">削除</button>
+          </div>`;
+      } else {
+        row.className = 'day-row' + (d.weekend ? ' weekend' : '') + (d.done ? ' done' : '');
+        row.innerHTML = `
+          <input type="checkbox" data-wi="${wi}" data-di="${di}" ${d.done?'checked':''}>
+          <div class="day-label">${escHtml(d.label)}</div>
+          <div class="day-content">
+            <div class="task-title">${escHtml(d.title)}<span class="time-tag">${escHtml(d.time)}</span></div>
+            <div class="task-detail">${escHtml(d.detail)}</div>
+          </div>`;
+      }
+      block.appendChild(row);
+    });
+
+    if(editMode){
+      const footer = document.createElement('div');
+      footer.className = 'week-footer';
+      footer.innerHTML = `<button class="btn" data-action="add-day" data-wi="${wi}">＋ タスクを追加</button>`;
+      block.appendChild(footer);
+    }
+
+    container.appendChild(block);
+  });
+
+  document.getElementById('addWeekWrap').style.display = editMode ? 'block' : 'none';
+
+  // wire events
+  if(editMode){
+    container.querySelectorAll('input[data-field], textarea[data-field]').forEach(el=>{
+      el.addEventListener('input', onFieldEdit);
+    });
+    container.querySelectorAll('[data-action="del-week"]').forEach(btn=>{
+      btn.addEventListener('click', ()=>{
+        if(confirm('この週を削除しますか？')){
+          data.weeks.splice(Number(btn.dataset.wi),1);
+          saveData(); renderAll();
+        }
+      });
+    });
+    container.querySelectorAll('[data-action="del-day"]').forEach(btn=>{
+      btn.addEventListener('click', ()=>{
+        const wi = Number(btn.dataset.wi), di = Number(btn.dataset.di);
+        data.weeks[wi].days.splice(di,1);
+        saveData(); renderAll();
+      });
+    });
+    container.querySelectorAll('[data-action="add-day"]').forEach(btn=>{
+      btn.addEventListener('click', ()=>{
+        const wi = Number(btn.dataset.wi);
+        data.weeks[wi].days.push({label:"", title:"新しいタスク", detail:"", time:"", weekend:false, done:false});
+        saveData(); renderAll();
+      });
+    });
+  } else {
+    container.querySelectorAll('input[type=checkbox]').forEach(cb=>{
+      cb.addEventListener('change', (e)=>{
+        const wi = Number(e.target.dataset.wi), di = Number(e.target.dataset.di);
+        data.weeks[wi].days[di].done = e.target.checked;
+        saveData();
+        e.target.closest('.day-row').classList.toggle('done', e.target.checked);
+        updateAllProgressUI();
+      });
+    });
+  }
+}
+
+function onFieldEdit(e){
+  const el = e.target;
+  const wi = Number(el.dataset.wi);
+  const field = el.dataset.field;
+  if(el.dataset.di !== undefined){
+    const di = Number(el.dataset.di);
+    data.weeks[wi].days[di][field] = el.value;
+  } else {
+    data.weeks[wi][field] = el.value;
+  }
+  saveData();
+  // update header progress labels quietly without full re-render (keep focus)
+  updateAllProgressUI(true);
+}
+
+function escHtml(s){
+  return String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+}
+function escAttr(s){ return escHtml(s); }
+
+function updateAllProgressUI(skipWeekList){
+  const {total, done, perWeek} = countTotals();
+  const pct = total ? Math.round(done/total*100) : 0;
+
+  ['Schedule','Progress'].forEach(suffix=>{
+    const bar = document.getElementById('overallBar'+suffix);
+    const cnt = document.getElementById('overallCount'+suffix);
+    const tot = document.getElementById('overallTotal'+suffix);
+    const pc = document.getElementById('overallPct'+suffix);
+    if(bar) bar.style.width = pct+'%';
+    if(cnt) cnt.textContent = done;
+    if(tot) tot.textContent = total;
+    if(pc) pc.textContent = pct+'%';
+  });
+
+  perWeek.forEach((w,wi)=>{
+    const el = document.getElementById('wkprog_'+wi);
+    if(el){
+      const wpct = w.wTotal ? Math.round(w.wDone/w.wTotal*100):0;
+      el.textContent = `${w.wDone}/${w.wTotal}(${wpct}%)`;
+    }
+  });
+
+  if(!skipWeekList) renderWeekProgressList(perWeek);
+}
+
+function renderWeekProgressList(perWeek){
+  const list = document.getElementById('weekProgressList');
+  list.innerHTML = '';
+  data.weeks.forEach((wk,wi)=>{
+    const w = perWeek[wi];
+    const wpct = w.wTotal ? Math.round(w.wDone/w.wTotal*100):0;
+    const card = document.createElement('div');
+    card.className = 'week-block';
+    card.innerHTML = `
+      <div class="week-header">
+        <div><h3>${escHtml(wk.title)}</h3></div>
+        <span class="wk-progress">${w.wDone}/${w.wTotal}</span>
+      </div>
+      <div style="padding:14px 20px;">
+        <div class="bar-track"><div class="bar-fill" style="width:${wpct}%"></div></div>
+      </div>`;
+    list.appendChild(card);
+  });
+}
+
+function updateCountdown(){
+  const examTarget = addDays(today, 30);
+  document.getElementById('examCountdown').textContent =
+    `今日: ${fmtDate(today)} ／ 受験目安日: 約${fmtDate(examTarget)}頃(1ヶ月後)`;
+}
+
+// ---- toolbar buttons ----
+document.getElementById('editToggleBtn').addEventListener('click', (e)=>{
+  editMode = !editMode;
+  e.target.textContent = editMode ? '✎ 編集モード：ON' : '✎ 編集モード：OFF';
+  renderSchedule();
+});
+document.getElementById('resetCheckBtn').addEventListener('click', ()=>{
+  if(confirm('すべてのチェック状態をリセットします。よろしいですか？')){
+    data.weeks.forEach(wk=>wk.days.forEach(d=>d.done=false));
+    saveData(); renderAll();
+  }
+});
+document.getElementById('resetAllBtn').addEventListener('click', ()=>{
+  if(confirm('スケジュールの内容(編集した内容含む)をすべて初期状態に戻します。よろしいですか？')){
+    data = defaultData();
+    saveData(); renderAll();
+  }
+});
+document.getElementById('addWeekBtn').addEventListener('click', ()=>{
+  const labels = defaultDayLabels(data.weeks.length);
+  data.weeks.push({
+    title: `第${data.weeks.length+1}週：新しい週`,
+    goal: "",
+    days: labels.map((lb,i)=>({label:lb, title:"新しいタスク", detail:"", time:"", weekend:(i>=5), done:false}))
+  });
+  saveData(); renderAll();
+});
+
+// ---- glossary ----
+function renderGlossary(filter=''){
+  const list = document.getElementById('glossaryList');
+  list.innerHTML = '';
+  const f = filter.trim().toLowerCase();
+  const items = data.glossary
+    .map((g, idx)=>({...g, idx}))
+    .filter(g => !f || g.term.toLowerCase().includes(f) || g.desc.toLowerCase().includes(f) || g.cat.toLowerCase().includes(f));
+
+  if(items.length===0){
+    list.innerHTML = '<p style="color:var(--muted);text-align:center;">該当する用語が見つかりません</p>';
+    return;
+  }
+
+  items.forEach(g=>{
+    const item = document.createElement('div');
+    item.className = 'glossary-item';
+    if(editingGlossaryIndex === g.idx){
+      item.innerHTML = `
+        <div class="glossary-edit-form">
+          <input type="text" id="editTerm" value="${escAttr(g.term)}" placeholder="用語">
+          <input type="text" id="editCat" value="${escAttr(g.cat)}" placeholder="カテゴリ">
+          <textarea id="editDesc" placeholder="説明">${escHtml(g.desc)}</textarea>
+          <div style="display:flex;gap:6px;">
+            <button class="btn btn-small btn-primary" data-action="save-term" data-idx="${g.idx}">保存</button>
+            <button class="btn btn-small" data-action="cancel-term">キャンセル</button>
+          </div>
+        </div>`;
+    } else {
+      item.innerHTML = `
+        <div class="top-row">
+          <div><span class="term">${escHtml(g.term)}</span><span class="cat">${escHtml(g.cat)}</span></div>
+          <div class="item-actions">
+            <button class="btn btn-small" data-action="edit-term" data-idx="${g.idx}">編集</button>
+            <button class="btn btn-small btn-danger" data-action="del-term" data-idx="${g.idx}">削除</button>
+          </div>
+        </div>
+        <div class="desc">${escHtml(g.desc)}</div>`;
+    }
+    list.appendChild(item);
+  });
+
+  list.querySelectorAll('[data-action="edit-term"]').forEach(btn=>{
+    btn.addEventListener('click', ()=>{ editingGlossaryIndex = Number(btn.dataset.idx); renderGlossary(document.getElementById('glossarySearch').value); });
+  });
+  list.querySelectorAll('[data-action="cancel-term"]').forEach(btn=>{
+    btn.addEventListener('click', ()=>{ editingGlossaryIndex = null; renderGlossary(document.getElementById('glossarySearch').value); });
+  });
+  list.querySelectorAll('[data-action="save-term"]').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      const idx = Number(btn.dataset.idx);
+      data.glossary[idx] = {
+        term: document.getElementById('editTerm').value || '(無題)',
+        cat: document.getElementById('editCat').value || '',
+        desc: document.getElementById('editDesc').value || ''
+      };
+      editingGlossaryIndex = null;
+      saveData();
+      renderGlossary(document.getElementById('glossarySearch').value);
+    });
+  });
+  list.querySelectorAll('[data-action="del-term"]').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      if(confirm('この用語を削除しますか？')){
+        data.glossary.splice(Number(btn.dataset.idx),1);
+        saveData();
+        renderGlossary(document.getElementById('glossarySearch').value);
+      }
+    });
+  });
+}
+
+document.getElementById('glossarySearch').addEventListener('input', (e)=>{
+  renderGlossary(e.target.value);
+});
+document.getElementById('addTermBtn').addEventListener('click', ()=>{
+  const term = document.getElementById('newTerm').value.trim();
+  const cat = document.getElementById('newCat').value.trim();
+  const desc = document.getElementById('newDesc').value.trim();
+  if(!term){ alert('用語を入力してください'); return; }
+  data.glossary.unshift({term, cat: cat || '未分類', desc});
+  saveData();
+  document.getElementById('newTerm').value = '';
+  document.getElementById('newCat').value = '';
+  document.getElementById('newDesc').value = '';
+  renderGlossary(document.getElementById('glossarySearch').value);
+});
+
+// ---- free memo autosave ----
+const memoEl = document.getElementById('freeMemo');
+memoEl.value = localStorage.getItem(MEMO_KEY) || '';
+memoEl.addEventListener('input', ()=>{ localStorage.setItem(MEMO_KEY, memoEl.value); });
+
+// ---- nav ----
+document.querySelectorAll('.nav-btn').forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
+    document.querySelectorAll('main section').forEach(s=>s.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById(btn.dataset.target).classList.add('active');
+  });
+});
+
+function renderAll(){
+  renderSchedule();
+  updateAllProgressUI();
+  renderGlossary(document.getElementById('glossarySearch').value);
+}
+
+// ---- init ----
+updateCountdown();
+renderAll();
+</script>
+</body>
+</html>
